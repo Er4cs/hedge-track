@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hedge-Track</title>
+<link rel="stylesheet" href="assets/css/style.css" />
+<script>
+  // Theme so früh wie möglich setzen, um ein Aufblitzen des falschen Modus zu vermeiden.
+  (function () {
+    try {
+      var stored = localStorage.getItem('hedge-track-theme');
+      var dark = stored ? stored === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+  <header class="app-header">
+    <span class="app-title">Hedge-Track</span>
+    <div class="header-right">
+      <nav id="nav" class="nav"></nav>
+      <button id="theme-toggle" class="theme-toggle" type="button"></button>
+    </div>
+  </header>
+  <main id="content" class="content"></main>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/calc.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/views.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
