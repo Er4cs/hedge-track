@@ -73,3 +73,8 @@ hedge-track/
 - Zahlen in der CSV werden ohne Tausenderpunkt gespeichert (nur Dezimalkomma), um das Parsing robust zu halten; die Tausenderpunkt-Formatierung erfolgt ausschließlich in der UI.
 - „Verhältnis“ und Abweichung werden nur angezeigt, wenn eine EK-Veränderung ungleich Null vorliegt; bei Null erscheint „–“.
 - Die Dashboard-Perioden „Woche“ folgen der ISO-8601-Wochendefinition (Montag–Sonntag, Woche 1 enthält den ersten Donnerstag des Jahres).
+
+
+
+
+Ffffff
