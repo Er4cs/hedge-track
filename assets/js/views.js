@@ -450,7 +450,7 @@ const HedgeViews = (function () {
       el('th', {}, ['Datum']), el('th', {}, ['Zeit']),
       el('th', { class: 'num' }, ['EK-Stand']), el('th', { class: 'num' }, ['Funded-Stand']),
       el('th', { class: 'num' }, ['Δ EK']), el('th', { class: 'num' }, ['Δ Funded']),
-      el('th', { class: 'num' }, ['Verhältnis']), el('th', { class: 'num' }, ['Abw.']),
+      el('th', { class: 'num' }, ['Verhältnis (gesamt)']), el('th', { class: 'num' }, ['Abw. (gesamt)']),
       el('th', {}, ['']),
       readonly ? null : el('th', {}, ['']),
     ].filter(Boolean))]));
@@ -464,8 +464,8 @@ const HedgeViews = (function () {
         el('td', { class: 'num' }, [amountSpan(row.entry.funded_stand)]),
         el('td', { class: 'num' }, [amountSpan(row.change.ek, { signed: true })]),
         el('td', { class: 'num' }, [amountSpan(row.change.funded, { signed: true })]),
-        el('td', { class: 'num' }, [ratioText(row.ratio)]),
-        el('td', { class: 'num' }, [deviationSpan(row.deviationPct)]),
+        el('td', { class: 'num' }, [ratioText(row.cumRatio)]),
+        el('td', { class: 'num' }, [deviationSpan(row.cumDeviationPct)]),
         el('td', {}, [row.warning ? '⚠ Hedge gebrochen' : '']),
       ]);
       if (!readonly) {

@@ -88,8 +88,16 @@ const HedgeCalc = (function () {
     for (const entry of sorted) {
       const change = entryChange(entry, prev);
       const cum = cumulativeChange(entry, account);
+      // "Verhältnis" je Eintrag wird bewusst NICHT aus der Schritt-für-Schritt-
+      // Veränderung (change) berechnet: bei vielen kleinen Zwischenstanden würde
+      // das Verhältnis durch einzelne, fast unveränderte EK-Stände extrem verzerrt
+      // (Division durch einen Wert nahe 0). Stattdessen zählt der gesamte
+      // Unterschied seit Start (cumulative) — das entspricht einem laufenden
+      // Durchschnitt über alle Einträge bis zu diesem Zeitpunkt.
       const r = ratio(change.funded, change.ek);
       const dev = ratioDeviationPct(r, TARGET_RATIO);
+      const cumRatio = ratio(cum.funded, cum.ek);
+      const cumDeviationPct = ratioDeviationPct(cumRatio, TARGET_RATIO);
       const warn = isSameDirection(change.ek, change.funded);
       rows.push({
         entry,
@@ -97,6 +105,8 @@ const HedgeCalc = (function () {
         cumulative: cum,
         ratio: r,
         deviationPct: dev,
+        cumRatio,
+        cumDeviationPct,
         warning: warn,
       });
       prev = entry;

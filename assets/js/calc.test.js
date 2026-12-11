@@ -75,6 +75,17 @@ function runCalcTests() {
   assertEqual('buildEntryRows zweite Zeile Warnung', rows[1].warning, true);
   assertEqual('buildEntryRows zweite Zeile change', rows[1].change, { ek: -100, funded: -300 });
 
+  // 10b) Verhältnis je Zeile ist der GESAMTE Unterschied seit Account-Start
+  // (Durchschnitt über alle bisherigen Einträge), nicht die Schritt-für-Schritt-
+  // Veränderung — sonst würde ein kleiner Nenner den Wert verzerren.
+  assertEqual('buildEntryRows erste Zeile cumRatio (== change, da erster Eintrag)', rows[0].cumRatio, 3);
+  assertEqual(
+    'buildEntryRows zweite Zeile cumRatio (gesamter Unterschied: 300/300, nicht Schritt 300/100=3)',
+    rows[1].cumRatio,
+    1
+  );
+  assertEqual('buildEntryRows zweite Zeile cumDeviationPct', rows[1].cumDeviationPct, -66.67);
+
   // 11) currentStand ohne Einträge
   assertEqual(
     'currentStand ohne Einträge',

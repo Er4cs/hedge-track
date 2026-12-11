@@ -62,6 +62,7 @@ hedge-track/
 - IBM Plex Mono (Regular + Medium) lokal in `assets/fonts/` eingebunden.
 - Schwarz-weißes, responsives Design ohne Farben/Icons/Schatten; Plus/Minus über Vorzeichen und invertierten Hintergrund statt Farbe.
 - Dark Mode: folgt automatisch der Systemeinstellung (`prefers-color-scheme`), zusätzlich manuell umschaltbar über den Button oben rechts; die Wahl wird in `localStorage` gemerkt und beim nächsten Start sofort angewendet (kein Aufblitzen des falschen Modus).
+- Fix: Die Spalten „Verhältnis“/„Abw.“ in der Einträge-Tabelle zeigen jetzt den **gesamten Unterschied seit Account-Start** (kumulativ, wie im Kopfbereich), nicht mehr das Schritt-für-Schritt-Verhältnis zwischen zwei Einträgen. Letzteres konnte durch einen kleinen Nenner (fast unveränderter EK-Stand) stark verzerrt sein, obwohl der Hedge insgesamt gut oder schlecht lief. Die Δ-EK/Δ-Funded-Spalten und die Warnung bei gleicher Richtung bleiben weiterhin schrittweise, da es dort um die einzelne Bewegung geht.
 
 **Getroffene Annahmen:**
 - Account-ID ist eine fortlaufende Ganzzahl (max. bestehende ID + 1), nicht vom Nutzer frei wählbar.
